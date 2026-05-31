@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="关于 · JCY" description="关于站长 JCY 的一些介绍">
+  <Header slot="header" />
+
+  <main class="mx-auto max-w-3xl px-6 py-20">
+    <h1 class="text-4xl font-bold tracking-tight">关于我</h1>
+    <p class="mt-6 text-base leading-loose text-[color:var(--color-text-secondary)]">
+      我是 JCY，正在用这个网站记录一些我感兴趣的内容。
+      第一个板块是 <span class="text-[color:var(--color-accent-cyan)]">英雄联盟 · 海克斯大乱斗</span>
+      —— 从英雄属性、技能描述、ARAM 平衡系数到海克斯增益的官方数据汇总，
+      未来还会加入手写攻略与更多兴趣板块。
+    </p>
+
+    <h2 class="mt-12 mb-3 text-lg font-semibold">本站使用的技术</h2>
+    <ul class="space-y-1 text-sm text-[color:var(--color-text-secondary)]">
+      <li>· <span class="text-[color:var(--color-accent-cyan)]">Astro</span> · 静态站点框架</li>
+      <li>· <span class="text-[color:var(--color-accent-cyan)]">Tailwind CSS</span> · 样式系统</li>
+      <li>· <span class="text-[color:var(--color-accent-cyan)]">TypeScript</span> · 类型安全</li>
+      <li>· <span class="text-[color:var(--color-accent-cyan)]">Vercel</span> · 部署托管</li>
+    </ul>
+
+    <h2 class="mt-12 mb-3 text-lg font-semibold">数据来源</h2>
+    <p class="text-sm text-[color:var(--color-text-secondary)]">
+      所有英雄联盟相关数据均来源于 Riot Games 的公开接口（Data Dragon / Community Dragon），
+      本站不进行二次创作或商业化使用。
+    </p>
+  </main>
+
+  <Footer />
+</BaseLayout>

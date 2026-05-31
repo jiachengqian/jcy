@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* ========== 暗黑游戏感主题（CSS 变量） ========== */
+@theme {
+  /* 中性色（深空灰阶） */
+  --color-bg-base: #07080d;
+  --color-bg-soft: #0f1118;
+  --color-bg-elev: #161a25;
+  --color-bg-elev2: #1f2433;
+
+  /* 文本 */
+  --color-text-primary: #e7eaf3;
+  --color-text-secondary: #9aa4b8;
+  --color-text-muted: #5d6678;
+
+  /* 强调色（霓虹蓝紫金） */
+  --color-accent-cyan: #38e1ff;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-gold: #f5c451;
+  --color-accent-rose: #ff5e87;
+
+  /* 边框/分割线 */
+  --color-border-subtle: #1f2433;
+  --color-border-strong: #2a3142;
+
+  /* 字体 */
+  --font-sans: "Inter", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: "Geist", "Inter", "Noto Sans SC", system-ui, sans-serif;
+}
+
+/* ========== 全站基础样式 ========== */
+html {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at top, rgba(139, 92, 246, 0.12), transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(56, 225, 255, 0.08), transparent 55%);
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-violet);
+}
+
+/* 选中文字效果 */
+::selection {
+  background: var(--color-accent-violet);
+  color: #fff;
+}

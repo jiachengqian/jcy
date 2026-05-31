@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+
+interface Card {
+  href?: string;
+  title: string;
+  desc: string;
+  badge: string;
+  enabled: boolean;
+}
+
+const cards: Card[] = [
+  {
+    title: '英雄数据',
+    desc: '169+ 英雄基础属性、技能、ARAM 平衡系数。',
+    badge: 'M3',
+    enabled: false,
+  },
+  {
+    title: '装备查阅',
+    desc: '装备图鉴与属性参考。',
+    badge: 'M4',
+    enabled: false,
+  },
+  {
+    title: '海克斯增益',
+    desc: '棱彩 / 黄金 / 白银 三档增益数据。',
+    badge: 'M4',
+    enabled: false,
+  },
+  {
+    title: '攻略文章',
+    desc: '手写玩法分享与版本笔记。',
+    badge: 'M5',
+    enabled: false,
+  },
+];
+---
+
+<BaseLayout title="海克斯大乱斗攻略 · JCY" description="英雄联盟 ARAM 数据聚合与攻略">
+  <Header slot="header" />
+
+  <main class="mx-auto max-w-6xl px-6">
+    <section class="pt-20 pb-10">
+      <p class="mb-3 text-xs uppercase tracking-widest text-[color:var(--color-accent-cyan)]">
+        // League of Legends · ARAM
+      </p>
+      <h1
+        class="bg-gradient-to-br from-white to-[color:var(--color-accent-violet)] bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl"
+      >
+        海克斯大乱斗
+      </h1>
+      <p class="mt-4 max-w-2xl text-[color:var(--color-text-secondary)]">
+        聚合 Riot 官方公开数据，无需登录、无需账号。所有内容随版本可手动同步。
+      </p>
+    </section>
+
+    <section class="pb-24">
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          cards.map((c) => {
+            const baseClass =
+              'flex items-center justify-between rounded-xl border p-5 transition-all';
+            const enabledClass =
+              'group cursor-pointer border-[color:var(--color-border-subtle)] bg-[color:var(--color-bg-soft)] hover:-translate-y-0.5 hover:border-[color:var(--color-accent-cyan)]/50';
+            const disabledClass =
+              'cursor-not-allowed border-dashed border-[color:var(--color-border-subtle)] bg-[color:var(--color-bg-soft)]/40 opacity-50';
+
+            const inner = (
+              <>
+                <div>
+                  <div class="mb-1 flex items-center gap-2">
+                    <h3 class="text-lg font-semibold">{c.title}</h3>
+                    <span class="rounded-full border border-[color:var(--color-border-strong)] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[color:var(--color-text-muted)]">
+                      {c.badge}
+                    </span>
+                    {!c.enabled && (
+                      <span class="rounded-full bg-[color:var(--color-bg-elev2)] px-2 py-0.5 text-[10px] tracking-wider text-[color:var(--color-text-muted)]">
+                        建设中
+                      </span>
+                    )}
+                  </div>
+                  <p class="text-sm text-[color:var(--color-text-secondary)]">{c.desc}</p>
+                </div>
+                {c.enabled ? (
+                  <span
+                    class="text-xl text-[color:var(--color-text-muted)] transition-transform group-hover:translate-x-1 group-hover:text-[color:var(--color-accent-cyan)]"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                ) : (
+                  <span
+                    class="text-base text-[color:var(--color-text-muted)]"
+                    aria-hidden="true"
+                  >
+                    🔒
+                  </span>
+                )}
+              </>
+            );
+
+            return c.enabled && c.href ? (
+              <a href={c.href} class:list={[baseClass, enabledClass]}>
+                {inner}
+              </a>
+            ) : (
+              <div
+                class:list={[baseClass, disabledClass]}
+                aria-disabled="true"
+                title="该板块尚未上线，敬请期待"
+              >
+                {inner}
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <p
+        class="mt-10 rounded-md border border-dashed border-[color:var(--color-border-strong)] bg-[color:var(--color-bg-soft)]/40 p-4 text-xs text-[color:var(--color-text-muted)]"
+      >
+        🚧 数据正在准备中。M2 阶段会接入 Data Dragon / Community Dragon，本页卡片对应链接届时按 M3 → M4 → M5 顺序逐个解锁。
+      </p>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer
+  class="mt-20 border-t border-[color:var(--color-border-subtle)] py-10 text-center text-xs text-[color:var(--color-text-muted)]"
+>
+  <p>
+    © {year} JCY · Built with{' '}
+    <a
+      href="https://astro.build"
+      target="_blank"
+      rel="noreferrer"
+      class="text-[color:var(--color-accent-cyan)] hover:underline">Astro</a
+    >{' '}+{' '}
+    <a
+      href="https://tailwindcss.com"
+      target="_blank"
+      rel="noreferrer"
+      class="text-[color:var(--color-accent-cyan)] hover:underline"
+    >
+      Tailwind
+    </a>
+  </p>
+  <p class="mt-2">
+    本站游戏数据来源于 Riot Games 官方公开资料，与拳头公司无关联。
+  </p>
+</footer>

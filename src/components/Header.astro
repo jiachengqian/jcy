@@ -1,0 +1,52 @@
+---
+const navItems = [
+  { href: '/', label: '首页' },
+  { href: '/games/lol-aram', label: '海克斯大乱斗' },
+  { href: '/about', label: '关于' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  class="sticky top-0 z-50 backdrop-blur-md bg-[color:var(--color-bg-base)]/70 border-b border-[color:var(--color-border-subtle)]"
+>
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <a href="/" class="group flex items-center gap-2">
+      <div
+        class="grid h-8 w-8 place-items-center rounded-md bg-gradient-to-br from-[color:var(--color-accent-violet)] to-[color:var(--color-accent-cyan)] text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition-transform group-hover:scale-110"
+      >
+        J
+      </div>
+      <span class="text-sm font-semibold tracking-wide text-[color:var(--color-text-primary)]">
+        JCY
+      </span>
+    </a>
+
+    <ul class="flex items-center gap-1 text-sm">
+      {
+        navItems.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                class:list={[
+                  'rounded-md px-3 py-2 transition-colors',
+                  isActive
+                    ? 'text-[color:var(--color-accent-cyan)] bg-[color:var(--color-bg-elev)]'
+                    : 'text-[color:var(--color-text-secondary)] hover:text-[color:var(--color-text-primary)] hover:bg-[color:var(--color-bg-soft)]',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</header>
